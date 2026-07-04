@@ -1,3 +1,5 @@
-🎯 What: Set a global request body size limit of 16MB in the Flask application configuration.
-⚠️ Risk: Without this limit, the application is vulnerable to Denial of Service (DoS) attacks. An attacker could send arbitrarily large request payloads, exhausting memory and server resources.
-🛡️ Solution: Configured `app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024` immediately after Flask app initialization to enforce the limit. Also added a `test_security.py` unit test to ensure requests exceeding the limit correctly return a 413 HTTP status code.
+🚨 Severity: HIGH
+💡 Vulnerability: Missing Cross-Site Request Forgery (CSRF) protection on forms.
+🎯 Impact: Attackers could trick users into executing unwanted actions (e.g., deleting/modifying recipes or items) while authenticated.
+🔧 Fix: Initialized `Flask-WTF`'s `CSRFProtect`, explicitly enabled it in `app.py`, updated all POST forms in templates to pass the csrf token, disabled it for testing so APIs continue working and appended the learning in `sentinel.md`.
+✅ Verification: `python -m pytest` passes all tests. Inspecting the forms source code shows `<input type="hidden" name="csrf_token" ...>`.
