@@ -1,7 +1,3 @@
-# Performance Learnings & Patterns
-
-## TinyDB Single Item Lookups
-When searching for a single item by a unique ID using `tinydb`, avoid using `table.search(Query.id == id)` as it will perform a full scan of the dataset. Instead, use `table.get(Query.id == id)` which will stop searching and return early upon the first match, resulting in significant speedups (e.g. O(N) scan but halts early, up to ~170x faster if found near the beginning of the list).
-## 2026-06-25 - Optimize TinyDB Existence Checks
-**Learning:** Using `table.search(query)` forces TinyDB to perform a full table scan and instantiate all matching documents, which is inefficient for simple existence checks.
-**Action:** Always use `table.contains(query)` instead of `len(table.search(query)) > 0` or checking the truthiness of the returned list. This short-circuits evaluation, returning True immediately upon finding the first match and significantly improving performance.
+## 2024-07-04 - TinyDB Nested List Checking Bottleneck
+**Learning:** Checking if an item is inside a nested list using `all()` and a nested Python loop leads to high overhead when scaling up rows in TinyDB, performing full sequential reads. TinyDB queries like `table.contains(Query().nested_list.any(Query().field == value))` are internally optimized, performing an early return/short-circuit without fetching and copying every record into memory.
+**Action:** Replace manual `for row in table.all(): for item in row['list']: ...` loops with TinyDB's `contains()` combined with `any()` for significantly faster array-inclusion checks.
