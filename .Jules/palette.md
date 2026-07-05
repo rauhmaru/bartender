@@ -5,3 +5,6 @@
 ## 2024-06-25 - Using actionable empty states for better UX
 **Learning:** Plain-text empty states (like "No products registered") leave users without clear guidance on what to do next. Users find it much easier to interact with the system when empty states include a clear Call-to-Action (CTA) that guides them to populate the empty list or section.
 **Action:** Always leverage the existing `.cta-section` component instead of generic plain-text `.vazio` classes for major list views (like inventory or recipes) to provide clear, actionable next steps when the content is empty.
+## 2024-03-24 - Context-Aware Action Buttons
+**Learning:** Action buttons in lists (like Edit/Remove) were lacking item-specific context, making them less accessible to screen readers.
+**Action:** When creating action buttons inside lists, always include a templated `aria-label` (e.g. `aria-label="Editar {{ p.nome }}"`) to provide clear context for screen readers.
