@@ -5,3 +5,7 @@
 ## 2024-06-25 - Using actionable empty states for better UX
 **Learning:** Plain-text empty states (like "No products registered") leave users without clear guidance on what to do next. Users find it much easier to interact with the system when empty states include a clear Call-to-Action (CTA) that guides them to populate the empty list or section.
 **Action:** Always leverage the existing `.cta-section` component instead of generic plain-text `.vazio` classes for major list views (like inventory or recipes) to provide clear, actionable next steps when the content is empty.
+
+## 2024-05-18 - Avoiding JS Injection in Inline Handlers
+**Learning:** Using Jinja2 variables directly inside inline JavaScript event handlers (like `onsubmit="return confirm({{ item.name }})"`) can cause syntax errors and break functionality if the variable contains unescaped characters like single quotes, even if Jinja auto-escapes for HTML.
+**Action:** Always use `data-*` attributes to pass dynamic data to inline JS handlers (e.g., `data-name="{{ item.name }}" onsubmit="return confirm(Remove  + this.getAttribute(data-name) + ?);"`) to ensure data is safely extracted in a JavaScript context.
