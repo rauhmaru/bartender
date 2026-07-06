@@ -616,13 +616,16 @@ def visualizar_cocktails():
         if valor.isdigit():
             selecionados.add(int(valor))
 
-    cocktails = listar_cocktails(produtos=produtos)
+    # ⚡ Bolt: Fetch raw database documents and filter BEFORE mapping
+    # to avoid expensive processing and allocations for discarded items
+    cocktails_db = cocktails_table.all()
     if selecionados:
-        cocktails = [
+        cocktails_db = [
             c
-            for c in cocktails
-            if selecionados <= {ing["produto_id"] for ing in c["ingredientes"]}
+            for c in cocktails_db
+            if selecionados <= {ing["produto_id"] for ing in c.get("ingredientes", [])}
         ]
+    cocktails = listar_cocktails(produtos=produtos, cocktails=cocktails_db)
 
     return render_template(
         "visualizar_cocktails.html",
