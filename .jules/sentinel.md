@@ -30,3 +30,8 @@ Introduce an explicit `threading.Lock` within the application logic. The operati
 **Vulnerability:** A Time-of-Check to Time-of-Use (TOC/TOU) race condition existed because `db_lock` was referenced but undefined in `app.py`, causing a 500 error during `inserir_tipo`, and `_next_id` had no concurrency control. Simultaneous requests could generate duplicate IDs or corrupt data.
 **Learning:** Concurrent read-modify-write operations in Flask with a file-based NoSQL database like TinyDB require explicit synchronization. In this case, `_next_id` and `inserir_tipo` can be called concurrently, and since one calls the other, using `threading.Lock()` causes a deadlock. A reentrant lock (`threading.RLock()`) is necessary.
 **Prevention:** Always define and use `threading.RLock()` around state-changing database operations or ID caching functions in multi-threaded Flask servers to prevent race conditions and deadlocks.
+
+## 2024-10-24 - [CSRF Missing Protection]
+**Vulnerability:** Missing Cross-Site Request Forgery (CSRF) protection on POST forms.
+**Learning:** Flask web apps accepting form submissions need global CSRF protection to ensure actions performed by authenticated users are intentional and not forced by malicious third-party sites.
+**Prevention:** Always initialize `flask_wtf.CSRFProtect(app)` globally in `app.py` and ensure every HTML form template (`<form method="post">`) includes the `<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>` token field. Also disable `WTF_CSRF_ENABLED` in test configurations to allow isolated unit testing.
