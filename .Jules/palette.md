@@ -5,3 +5,7 @@
 ## 2024-06-25 - Using actionable empty states for better UX
 **Learning:** Plain-text empty states (like "No products registered") leave users without clear guidance on what to do next. Users find it much easier to interact with the system when empty states include a clear Call-to-Action (CTA) that guides them to populate the empty list or section.
 **Action:** Always leverage the existing `.cta-section` component instead of generic plain-text `.vazio` classes for major list views (like inventory or recipes) to provide clear, actionable next steps when the content is empty.
+
+## 2024-08-01 - Context-Aware Confirmation Dialogs for Destructive Actions
+**Learning:** Using generic confirmation messages like "Remove this item?" for destructive actions (e.g., deleting a product, recipe, or type) leaves users uncertain about what exactly is being deleted, increasing the risk of accidental data loss, particularly in dense lists.
+**Action:** Always implement context-aware confirmation dialogs by injecting the specific item name using `data-*` attributes on the form elements (e.g., `data-name="{{ item.name }}"`) and reading them in the `onsubmit` handler (e.g., `this.getAttribute('data-name')`) rather than direct string interpolation to avoid syntax errors and XSS vulnerabilities.
