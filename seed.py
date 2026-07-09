@@ -88,14 +88,24 @@ COCKTAILS = [
         "Copo Collins",
         "Misture gin, suco de limão e xarope com gelo, coe no copo com gelo "
         "e complete com água com gás. Decore com limão.",
-        [("Gin", 50), ("Suco de Limão", 25), ("Xarope de Açúcar", 15), ("Água com Gás", 60)],
+        [
+            ("Gin", 50),
+            ("Suco de Limão", 25),
+            ("Xarope de Açúcar", 15),
+            ("Água com Gás", 60),
+        ],
     ),
     (
         "Gin Basil Smash",
         "Copo baixo",
         "Macere o manjericão com o xarope, adicione gin e suco de limão, "
         "bata com gelo e coe sobre gelo fresco.",
-        [("Gin", 50), ("Suco de Limão", 25), ("Xarope de Açúcar", 20), ("Manjericão", 8)],
+        [
+            ("Gin", 50),
+            ("Suco de Limão", 25),
+            ("Xarope de Açúcar", 20),
+            ("Manjericão", 8),
+        ],
     ),
     (
         "Cucumber Gin Cooler",
@@ -115,7 +125,12 @@ COCKTAILS = [
         "Copo highball",
         "Bata gin, suco de limão e xarope com gelo, coe no copo e complete "
         "com água com gás bem gelada.",
-        [("Gin", 50), ("Suco de Limão", 25), ("Xarope de Açúcar", 15), ("Água com Gás", 80)],
+        [
+            ("Gin", 50),
+            ("Suco de Limão", 25),
+            ("Xarope de Açúcar", 15),
+            ("Água com Gás", 80),
+        ],
     ),
     (
         "Southside",
@@ -292,8 +307,7 @@ COCKTAILS = [
     (
         "Caipirinha de Morango",
         "Copo baixo",
-        "Macere o morango e o limão com o açúcar, adicione gelo e a cachaça e "
-        "mexa.",
+        "Macere o morango e o limão com o açúcar, adicione gelo e a cachaça e " "mexa.",
         [("Cachaça", 50), ("Morango", 40), ("Limão", 15), ("Açúcar", 15)],
     ),
     (
@@ -315,7 +329,12 @@ COCKTAILS = [
         "Copo baixo",
         "Macere a hortelã com o xarope e o suco de limão, adicione a cachaça e "
         "gelo e bata rapidamente.",
-        [("Cachaça", 50), ("Suco de Limão", 25), ("Xarope de Açúcar", 20), ("Hortelã", 6)],
+        [
+            ("Cachaça", 50),
+            ("Suco de Limão", 25),
+            ("Xarope de Açúcar", 20),
+            ("Hortelã", 6),
+        ],
     ),
     (
         "Batida de Coco",
