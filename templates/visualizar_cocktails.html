@@ -39,7 +39,9 @@
         <a href="{{ url_for('editar_cocktail', cocktail_id=c.id) }}" class="btn btn-gold btn-sm">Editar</a>
         <form class="form-inline" method="post"
               action="{{ url_for('remover_cocktail_route', cocktail_id=c.id) }}"
-              onsubmit="return confirm('Remover esta receita?');">
+              data-name="{{ c.nome }}"
+              onsubmit="return confirm('Remover ' + this.getAttribute('data-name') + '?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
           <button type="submit" class="btn btn-danger btn-sm">Remover</button>
         </form>
       </div>
